@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallpaper GhostGhost</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #000;
+            image-rendering: pixelated;
+            user-select: none;
+            font-family: monospace;
+            color: #fffc;
+            overflow: hidden
+        }
+
+        #container-jogo {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border: 1px solid #000;
+            overflow: hidden;
+            border-radius: 30px;
+            box-shadow: inset 0 0 300px #0008;
+            background: linear-gradient(to bottom, #009af3, #002975)
+        }
+
+        #container-jogo::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("ghost/FundoMontanhas.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            opacity: 0.9
+        }
+
+        .nuvem {
+            position: absolute;
+            width: 200px;
+            height: 150px;
+            background-image: url("ghost/nuvem001.png");
+            background-repeat: no-repeat;
+            background-position: inherit;
+            background-size: contain;
+            animation: moverNuvens 80s linear infinite
+        }
+
+        .montanha {
+            position: absolute;
+            width: 1920px;
+            height: 300px;
+            background-image: url("ghost/vigat.png");
+            background-repeat: repeat-x;
+            background-position: inherit;
+            background-size: contain;
+            bottom: 60px
+        }
+
+        .montanha::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff5;
+            opacity: 0.3
+        }
+
+        .montanha::after {
+            content: "";
+            position: absolute;
+            width: 1920px;
+            height: 200px;
+            background-image: url("ghost/GramaFolhas000.png");
+            background-repeat: repeat-x;
+            background-position: inherit;
+            background-size: contain;
+            bottom: 0px
+        }
+
+        .montanha-1 {
+            animation: moverMontanhas1 20s linear infinite
+        }
+
+        .montanha-2 {
+            animation: moverMontanhas2 20s linear infinite
+        }
+
+        .arvore {
+            position: absolute;
+            width: 150px;
+            height: 300px;
+            background-image: url("ghost/TorreDeGhostGhostAzul.png");
+            background-repeat: no-repeat;
+            background-position: inherit;
+            background-size: contain;
+            bottom: 110px;
+            animation: moverArvores 15s linear infinite
+        }
+
+        .chao {
+            position: absolute;
+            width: 1920px;
+            height: 90px;
+            background-image: url("ghost/Grama.png");
+            background-repeat: no-repeat;
+            background-position: inherit;
+            background-size: cover;
+            bottom: 0
+        }
+
+        .chao::after {
+            content: "";
+            position: absolute;
+            width: 1920px;
+            height: 120px;
+            background-image: url("ghost/GramaFolhas.png");
+            background-repeat: repeat-x;
+            background-position: inherit;
+            background-size: contain;
+            bottom: 90px
+        }
+
+        .chao-1 {
+            animation: moverChao1 5s linear infinite
+        }
+
+        .chao-2 {
+            animation: moverChao2 5s linear infinite
+        }
+
+        .base {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+            width: 200px;
+            height: 200px;
+            animation: puloBase 1s infinite
+        }
+
+        .base img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1)
+        }
+
+        .trem {
+            position: absolute;
+            width: 7000px;
+            height: 150px;
+            background-image: url("ghost/TremCPTM.png");
+            background-repeat: no-repeat;
+            background-position: inherit;
+            background-size: contain;
+            bottom: 330px;
+            animation: moverTrem 50s linear infinite
+        }
+
+        .trem::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-image: url("ghost/Base002.gif");
+            background-repeat: no-repeat;
+            background-position: inherit;
+            background-size: contain;
+            bottom: 125px;
+            left: 4000px
+        }
+
+        .trem::before {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-image: url("ghost/BaseZ.png");
+            background-repeat: no-repeat;
+            background-position: inherit;
+            background-size: contain;
+            bottom: 125px;
+            left: 3800px
+        }
+
+        .poste {
+            position: absolute;
+            width: 200px;
+            height: 400px;
+            background-image: url("ghost/postehd.png");
+            background-repeat: no-repeat;
+            background-position: inherit;
+            background-size: contain;
+            bottom: 65px;
+            animation: moverPoste 10s linear infinite
+        }
+
+        .mf {
+            position: absolute;
+            width: 200px;
+            height: 100px;
+            background-image: url("ghost/MuntanhaFlutuante.gif");
+            background-repeat: no-repeat;
+            background-position: inherit;
+            background-size: contain;
+            bottom: 330px;
+            left: 150px;
+            animation: moverMF 2s infinite
+        }
+
+        .mf::before {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background-image: url("ghost/BaseAkatsuki.gif");
+            background-repeat: no-repeat;
+            background-position: inherit;
+            background-size: contain;
+            bottom: 59px;
+            left: 30px
+        }
+
+        .mf::after {
+            content: "";
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background-image: url("ghost/PetBaseNave.gif");
+            background-repeat: no-repeat;
+            background-position: inherit;
+            background-size: contain;
+            bottom: 120px;
+            left: 0px;
+            animation: moverMF 3s infinite
+        }
+
+        .mf-tocha::before {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-image: url("ghost/Tocha.gif");
+            background-repeat: no-repeat;
+            background-position: inherit;
+            background-size: contain;
+            bottom: 100px;
+            left: -20px
+        }
+
+        @keyframes puloBase {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0)
+            }
+
+            40% {
+                transform: translateY(-100px)
+            }
+
+            60% {
+                transform: translateY(-5px)
+            }
+        }
+
+        @keyframes moverNuvens {
+            0% {
+                transform: translateX(1920px)
+            }
+
+            100% {
+                transform: translateX(-1920px)
+            }
+        }
+
+        @keyframes moverMontanhas1 {
+            0% {
+                transform: translateX(0)
+            }
+
+            100% {
+                transform: translateX(-100%)
+            }
+        }
+
+        @keyframes moverMontanhas2 {
+            0% {
+                transform: translateX(100%)
+            }
+
+            100% {
+                transform: translateX(0)
+            }
+        }
+
+        @keyframes moverArvores {
+            0% {
+                transform: translateX(1920px)
+            }
+
+            100% {
+                transform: translateX(-1920px)
+            }
+        }
+
+        @keyframes moverTrem {
+            0% {
+                transform: translateX(-7000px)
+            }
+
+            100% {
+                transform: translateX(10000px)
+            }
+        }
+
+        @keyframes moverChao1 {
+            0% {
+                transform: translateX(0)
+            }
+
+            100% {
+                transform: translateX(-100%)
+            }
+        }
+
+        @keyframes moverChao2 {
+            0% {
+                transform: translateX(100%)
+            }
+
+            100% {
+                transform: translateX(0)
+            }
+        }
+
+        @keyframes moverPoste {
+            0% {
+                transform: translateX(1920px)
+            }
+
+            100% {
+                transform: translateX(-1920px)
+            }
+        }
+
+        @keyframes moverMF {
+            0% {
+                transform: translateY(0px)
+            }
+
+            50% {
+                transform: translateY(20px)
+            }
+
+            100% {
+                transform: translateY(0px)
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container-jogo">
+        <div class="nuvem" style="top:50px;left:100px"></div>
+        <div class="nuvem" style="top:150px;left:300px"></div>
+        <div class="nuvem" style="top:100px;left:500px"></div>
+        <div class="trem"></div>
+        <div class="montanha montanha-1"></div>
+        <div class="montanha montanha-2"></div>
+        <div class="arvore" style="left:200px"></div>
+        <div class="arvore" style="left:1400px"></div>
+        <div class="poste"style="left:200px"></div>
+        <div class="mf"></div>
+        <div class="mf mf-tocha"></div>
+        <div class="chao chao-1"></div>
+        <div class="chao chao-2"></div>
+        <div class="base"style="animation-delay:0.3s"><img src="ghost/Base000.gif"></div>
+        <div class="base"style="left:200px;animation-delay:0.2s"><img src="ghost/Base003.gif"></div>
+        <div class="base"style="left:350px;animation-delay:0.1s"><img src="ghost/Basejojo.gif"></div>
+        <div class="poste"></div>
+    </div>
+</body>
+</html>
